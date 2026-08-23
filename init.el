@@ -8,10 +8,19 @@
 (global-display-line-numbers-mode 1) ; show line numbers
 (setq  display-line-numbers-type 'relative) ; display relative line numbers
 (column-number-mode) ; display line numbers
-;; Make esc quit command prompts
+(recentf-mode 1) ; show recent files with recentf-open-files
+(setq global-auto-revert-non-file-buffers t) ; so dired updates buffer on file system change
+;; Make esc quit command prompts instead of ctrl+g
 (global-set-key (kbd "<escape>") 'keyboard-escape-quit)
 
 (visual-line-mode) ; wrap lines
+
+;; Set auto files locations
+(setq backup-directory-alist '( ("." . "~/.emacs.d/backups") ) )
+(setq auto-save-file-name-transforms '( (".*" "~/.emacs.d/autosaves/" t) ) )
+;; create save directories
+(make-directory "~/.emacs.d/autosaves/" t)
+(make-directory "~/.emacs.d/backups/" t)
 
 ;; init package sources
 (require 'package)
