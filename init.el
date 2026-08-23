@@ -61,3 +61,6 @@
   :config
   (load-theme 'standard-dark t)
 )
+
+(add-hook 'c-mode-hook #'eglot-ensure)
+(add-hook 'c++-mode-hook #'eglot-ensure)
