@@ -43,3 +43,12 @@
 ;enable which-key-mode to get avalible cmd options
 (use-package which-key)
 (setq which-key-idle-delay 0.5)
+
+(use-package htmlize
+  :ensure t)
+
+(use-package standard-themes
+  :ensure t
+  :config
+  (load-theme 'standard-dark t)
+)
